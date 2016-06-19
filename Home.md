@@ -1,3 +1,4 @@
-Welcome to the UnSupportedServicesTools.bundle wiki!
+##### Welcome to the UnSupportedServicesTools.bundle wiki!
 
-Beta testers please go [here](Beta---Testing)
+***
+Interested in [Beta testing](Beta---Testing)?
