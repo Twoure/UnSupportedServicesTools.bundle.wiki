@@ -3,7 +3,7 @@
 ## Intro
 The [UnSupportedServicesTools.bundle](https://github.com/Twoure/UnSupportedServicesTools.bundle) (USST) is a plugin dedicated to installing and updating the [UnSupportedServices.bundle](https://github.com/Twoure/UnSupportedServices.bundle) (USS). The USS is a system _Services_ channel that contains service code for multiple host sites, just like the official [Services.bundle](https://github.com/plexinc-plugins/Services.bundle).
 
-At the time I started creating this plugin, the official _Services.bundle_ was only updated with ever Plex Media Server (PMS) release.  As of PMS `v0.9.17.2` the _Services.bundle_ is now dynamically updated independent of PMS releases.  Thus potentially making my [UnSupportedServices.bundle](https://github.com/Twoure/UnSupportedServices.bundle) unnecessary.  For now, I'm going to continue pursuing the implementation of the _UnSupportedServices.bundle_, but may someday work at getting its code integrated into the official _Services.bundle_ and phase out this plugins necessity.
+At the time I started creating this plugin, the official _Services.bundle_ was only updated with every Plex Media Server (PMS) release.  As of PMS `v0.9.17.2` the _Services.bundle_ is now dynamically updated independent of PMS releases.  Thus potentially making my [UnSupportedServices.bundle](https://github.com/Twoure/UnSupportedServices.bundle) unnecessary.  For now, I'm going to continue pursuing the implementation of the _UnSupportedServices.bundle_, but may someday work at getting its code integrated into the official _Services.bundle_ and phase out this plugins necessity.
 
 > **Note:** Much of the USST code comes from the _System.bundle_
 
