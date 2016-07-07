@@ -12,100 +12,89 @@ If you are here to help test the USST then continue bellow.
 ## Setup
 Pushing ahead with testing? Great!
 
-Currently I've tested this with my own system: Ubuntu 14.04 LTS 64bit and PMS `v0.9.16.6`.  I tried PMS `v0.9.17.2` but ran into a trascoding issue, and since most of the USS code needs the transcoder, I down graded back to `v0.9.16.6` for now.  From what I read, this is an issue with Linux based machines so others may find the USS to work with `v0.9.17.2` for other platforms.
+Currently I've tested this with my own system: Ubuntu 14.04 LTS 64bit and PMS `v0.9.16.6` & `v1.0.0.2261`.  I tried PMS `v0.9.17.x` but ran into a trascoding issue.  `v1.0.0.2261` seems to have resolved the issue.
 
 #### What you'll need
-Please download and install my developer version of PrimeWire, as it is currently the only channel with integrated support for the USS.  If you already have PrimeWire installed, then you will need to first delete the current installation before installing my `dev` version. If for some reason you do not want PrimeWire installed, then skip the install and use [Opt 2](#opt-2) when doing the [PrimeWire Test](#primewire-test).
-
-- Developer version of PrimeWire: https://github.com/Twoure/lmwt-kiss.bundle/tree/dev
-- Current `dev` branch download: https://github.com/Twoure/lmwt-kiss.bundle/archive/dev.zip
-- Get the download from the link above
-  - Unzip and rename the folder to **lmwt-kiss.bundle**
-  - Copy **lmwt-kiss.bundle** into the PMS [Plug-ins](https://support.plex.tv/hc/en-us/articles/201106098-How-do-I-find-the-Plug-Ins-folder-) directory
-  - Restart PMS
-- You can also directly use `git` to checkout the `dev` branch.  Make sure to restart PMS after switching branches.
-
-Next download and install the USST (no PMS restart needed this time, unless the channel does not show up).
+Please download and install the USST (no PMS restart needed, unless the channel does not show up).
 
 - Follow the install directions from [here](https://github.com/Twoure/UnSupportedServicesTools.bundle#manual)
 - Alternatively you can directly clone the `master` branch with `git`
 
 ## Testing
-I have restricted the USST to only allow USS management from the Plex Web client, so you will need to do all your testing through the Plex Web client.  Other clients will show the plugin, but will only list info.  Clients other than Plex Web run every piece of code twice.  This can cause issues while installing and bog down PMS.
+I have restricted the USST to only allow USS management from the Plex Web client, so you will need to do all your testing through the Plex Web client.  Other clients will show the plugin, but will only list info and allow test URL input.  Clients other than Plex Web run every piece of code twice.  This can cause issues while installing and bog down PMS.
+
+The USST is setup to track changes in either the _master_ branch or the _dev_ branch.  This can be changed from withing the channel's preferences.  Currently the USST only allows for updates, so once an update has been applied, the user cannot downgrade (plan to allow downgrades in the future).
+
+There is a search function included with the USST that allows the input of a test video URL.  We will use this later to test the validity of the USS install.
 
 #### Initial Install Test
 The first time the USST runs it should show an option to install the new USS.
 
 ![](http://i.imgur.com/Gl7UzhM.png)
 
-Select the _Install New USS_, and wait for it to install.  A popup message should appear and tell you the status of the install (i.e. if it was successful, or failed).
+Make sure within the channel's preferences the _Repo Branch_ is set to _master_. 
+
+![](http://i.imgur.com/QF92e1Q.png)
+
+Next select the _Install New USS_, and wait for it to install.  A popup message should appear and tell you the status of the install (i.e. if it was successful, or failed).
 
 If the install was successful, then continue, otherwise **STOP** testing and report the issue in the [beta-testing: Initial Install Test - Issues](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/1) thread.  Do not continue if an error occurs.
 
 Once installed the screen should look like the following.
 
-![](http://i.imgur.com/nDmF5vW.png)
-- The first button is a placeholder to display the current version installed.
-- 2nd button _Check For Update_: will check the current version vs the latest release version on GitHub. It does not preform the update, only checks for one.
-- 3rd button _Supported Host_: when selected, will list the current host supported by the installed USS
+![](http://i.imgur.com/x5sk69B.png)
+
+* The first button is a placeholder to display the current version installed _(versions are the latest commit timestamp)_
+* 2nd button _Check For Update_: will check the current version vs the latest release version on GitHub. It does not preform the update, only checks for one.
+* 3rd button _Supported Host_: when selected, will list the current host supported by the installed USS
 
 If USS installed correctly, then please report your success with PMS OS and Version to the [beta-testing: Initial Install Test - Pass](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/4) thread.
 
-#### PrimeWire Test
+#### URL Services Test
 If USS reported installing correctly, then try testing the USS service code.
 
-##### Opt 1:
-- Open PrimeWire and navigate to a popular Movie or TV Show
-- Drill down to the page where the host are listed for the selected Movie/Episode
-- If only `VidBull` displays as a source
-  - First check and make sure the primewire.ag site actually has more host other than `VidBull` and the _Premium Links_ for the selected video
-  - If main site has more links, then the USS did not fully install.
-  - **STOP** testing and skipt to [Error Reporting for PrimeWire Test](#error-reporting-for-primewire-test)
-- If multiple host are displayed, then select one that returns a video
-  - **Note:** not all links return videos, and as such will give an error message, this is normal and not an issue
-- If the selected host returns a video but does not play the video, then try a few more host before reporting an issue
-- If no host (that returns a video) is able to play, then **STOP** testing and skip to [Error Reporting for PrimeWire Test](#error-reporting-for-primewire-test)
-  - This error is an indication that the USS installed but did not successfully register.
+Open the USST channel and input the following into the search field `http://vidto.me/ku5glz52nqe1.html`
 
-##### Opt 2:
-Some of the code within the new USS includes global search support.  Instead of using PrimeWire as a test, you can do a global search and test the video host supported by USS. Current Search support list can be found [here](https://github.com/Twoure/UnSupportedServices.bundle/wiki/Host-list#host-list).
-- If the video does not play, then try a couple more from different sources
-- If videos still do not play, then skip to [Error Reporting for PrimeWire Test](#error-reporting-for-primewire-test)
+![](http://i.imgur.com/3LmFfCq.png)
 
-If your USS passed the PrimeWire Test ([Opt 1](#opt-1) OR [Opt 2](#opt-2)), then please report your success with PMS OS and Version to the [beta-testing: PrimeWire Test - Pass](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/6) thread.
+Hit the enter key, or select the _Search in UnSupported Services Tools..._ button.  If successful then the following screen should appear. 
 
-##### Error Reporting for PrimeWire Test:
-- If search error, then title first line with "[Search]"
-- If error occurs then report issue in the [beta-testing: PrimeWire Test - Issues](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/3) thread, with PMS OS and Version.
+![](http://i.imgur.com/LblIOHz.png)
+
+Either play the video from this screen or select the video and play from the next screen.
+
+If the video does not play, or it never showed up to begin with, then **STOP** testing and skipt to [Error Reporting for URL Services Test](#error-reporting-for-url-services-test)
+
+If your USS passed the **ULR Services Test**, then please report your success with PMS OS and Version to the [beta-testing: URL Services Test - Pass](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/6) thread.
+
+##### Error Reporting for URL Services Test:
+- If error occurs then report issue in the [beta-testing: ULR Services Test - Issues](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/3) thread, with PMS OS and Version and USS repo _branch_.
 
 #### Updater Test
-If your installation of USST and USS passed the tests above, then you are ready to test the USST updater.  We need to first trick the updater into thinking there is a new release by manually downgrading our current version of USS.
-- Open the following file `UnSupportedServices.bundle/Contents/Info.plist`
-- Change line **8** version number from `1.0.x` to `1.0.0`
-  - This is located below the `CFBundleVersion` line
-- Save and close file, then restart PMS
-- Open USST and check that the first line says `v1.0.0 Installed`
-  - If not `v1.0.0`, then make sure the correct `Info.plist` file was edited
-  - If the downgraded version does not display, then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
-- Select _Check For Update_
-  - A message will popup saying `v1.0.x` is available (`v1.0.1` is the current version)
-  - If the message says "No Update Available", then check and make sure the correct `Info.plist` file was edited
-  - If an error, or "No Update Available" message continues, then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
-- After the update is found, go back to the USST's main menu
-  - There should be a new menu item _v1.0.x Available - Install Update_
-  - Will look like the following
+If your installation of USST and USS passed the tests above, then you are ready to test the USST updater.  To do so, first change the _Repo Branch_ to _dev_ from within the channel's preferences and press _SAVE_.
 
-![](http://i.imgur.com/IySQgPv.png)
+![](http://i.imgur.com/Om9U1nH.png)
 
-- Select _v1.0.x Available - Install Update_ to install update
-- If error then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
-- Once installation finishes your menu should look like the following
 
-![](http://i.imgur.com/nDmF5vW.png)
+Next select the _Check for Update_ button.  A popup notification should display a message that a new update was found, and its timestamp.  Go back to the channel's main menu and now it should look like the following.
 
-There is nothing more to test, since the update did not add new code.
+![](http://i.imgur.com/J6OkpD3.png)
 
-If willing to do a more thorough test of the updater, then download and replace the current version of USS with [v1.0.0](https://github.com/Twoure/UnSupportedServices.bundle/releases/tag/v1.0.0) (make sure to restart PMS after downgrading).  From `v1.0.0` to `v1.0.1` ([comparison](https://github.com/Twoure/UnSupportedServices.bundle/compare/v1.0.0...v1.0.1)) XVIDSTAGE search host was added.  You can do the Search test with `v1.0.0` (from [PrimeWire Test: **Opt 2**](#opt-2)) and then install the update via USST.  Then do the Search test again with `v1.0.1` and test that the XVIDSTAGE videos play.
+Note, a new menu item appeared allowing for the installation of the update.  The update button's summary will be the last commit message.
+
+If the USST failed to find an update, then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
+
+Select _date Available - Install Update_ to install update (_date_ being the latest commit date, i.e. bundle version)
+
+If error then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
+
+Once installation finishes your menu should look like the following (date may be different than in image)
+
+![](http://i.imgur.com/xGhYSWC.png)
+
+Next to test the update, we'll try one of the new host and make sure it plays.  Redo the [ULR Services Test](#url-services-test) but use the following URL this time: `http://vidspot.net/h144rvyo5mlz`
+
+If error then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
 
 If all Updater testing passed then please report your success with PMS OS and Version to the [beta-testing: Updater Test - Pass](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/5) thread.
 
