@@ -103,4 +103,4 @@ If all Updater testing passed then please report your success with PMS OS and Ve
 - If error occurs then report issue in the [beta-testing: Updater Test - Issues](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/2) thread, with PMS OS and Version.
 
 ## Troubleshooting
-- Between USST `v1.0.1` and `v1.0.2` the saved values within the channels data dictionary changed.  Before using `v1.0.2` make sure to stop PMS, then remove the USST's `Dict` from within the channels support data directory.  Then install `v1.0.2` and start PMS after.
+- Between USST `v1.0.1` and `v1.0.2` the saved values within the channels data dictionary changed.  Before using `v1.0.2` make sure to stop PMS, then remove the USST's `Dict` from within the channels support data directory (`Dict` location info can be found [here](Data-files)).  Then install `v1.0.2` and start PMS after.
