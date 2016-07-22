@@ -42,9 +42,9 @@ If the install was successful, then continue, otherwise **STOP** testing and rep
 
 Once installed the screen should look like the following.
 
-![](http://i.imgur.com/pQ3VbGP.png)
+![](http://i.imgur.com/KriMj2A.png)
 
-* The first button is a placeholder to display the current version installed _(versions are the latest commit timestamp)_
+* 1st button is a placeholder to display the current version and _branch_ installed _(versions are the latest commit timestamp)_
 * 2nd button _Re-Install "x" branch_: use to reinstall the current _branch_ from it's latest commit
 * 3nd button _Check For Update_: will check the current version vs the latest release version on GitHub. It does not preform the update, only checks for one.
 * 4th button _Supported Host_: when selected, will list the current host supported by the installed USS
@@ -56,7 +56,7 @@ If USS reported installing correctly, then try testing the USS service code.
 
 Open the USST channel and input the following into the search field `http://vidto.me/ku5glz52nqe1.html`
 
-![](http://i.imgur.com/cplID0t.png)
+![](http://i.imgur.com/lVCt6Hw.png)
 
 Hit the enter key, or select the _Search in UnSupported Services Tools..._ button.  If successful then the following screen should appear. 
 
@@ -79,9 +79,9 @@ If your installation of USST and USS passed the tests above, then you are ready 
 
 Next select the _Check for Update_ button.  A popup notification should display a message that a new update was found, and its timestamp.  Go back to the channel's main menu and now it should look like the following.
 
-![](http://i.imgur.com/zPTIwyv.png)
+![](http://i.imgur.com/H0SPSEY.png)
 
-Note, a new menu item appeared allowing for the installation of the update.  The update button's summary will be the last commit message. Also the re-install button is removed whenever the currently installed _branch_ does not match the _branch_ set within the channel's preferences.
+Note, a new menu item appeared allowing for the installation of the update.  The update button's summary will be the last commit message.
 
 If the USST failed to find an update, then skip to [Error Reporting for Updater Test](#error-reporting-for-updater-test)
 
