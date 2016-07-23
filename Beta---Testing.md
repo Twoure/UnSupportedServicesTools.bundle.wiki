@@ -64,7 +64,7 @@ Hit the enter key, or select the _Search in UnSupported Services Tools..._ butto
 
 Either play the video from this screen or select the video and play from the next screen.
 
-If the video does not play, or it never showed up to begin with, then **STOP** testing and skipt to [Error Reporting for URL Services Test](#error-reporting-for-url-services-test)
+If the video does not play, or it never showed up to begin with, then **STOP** testing and skip to [Error Reporting for URL Services Test](#error-reporting-for-url-services-test)
 
 If your USS passed the **ULR Services Test**, then please report your success with PMS OS and Version to the [beta-testing: URL Services Test - Pass](https://github.com/Twoure/UnSupportedServicesTools.bundle/issues/6) thread.
 
