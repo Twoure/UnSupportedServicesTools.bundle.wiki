@@ -1,5 +1,7 @@
 #### Welcome beta Testers!
 
+Channel is currently migrating out of beta, so the following is no longer needed, but is left for legacy purposes.
+
 ## Intro
 The [UnSupportedServicesTools.bundle](https://github.com/Twoure/UnSupportedServicesTools.bundle) (USST) is a plugin dedicated to installing and updating the [UnSupportedServices.bundle](https://github.com/Twoure/UnSupportedServices.bundle) (USS). The USS is a system _Services_ channel that contains service code for multiple host sites, just like the official [Services.bundle](https://github.com/plexinc-plugins/Services.bundle).
 
